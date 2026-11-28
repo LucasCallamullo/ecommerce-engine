@@ -1,3 +1,4 @@
+// src/shared/api/apiClient.ts
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import { ApiResponse } from '@/shared/types/apiTypes';
 import { AuthData } from '@features/auth/types/authTypes';
