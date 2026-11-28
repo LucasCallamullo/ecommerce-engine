@@ -3,6 +3,8 @@ import { useState, useRef, useEffect } from 'react';
 import { Outlet, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@features/auth/context/AuthContext';
 import { useTheme } from '@shared/context/ThemeContext';
+import { useCart } from '@features/carts/hooks/useCart';
+import { CartDrawer } from '@features/carts/components/CartDrawer';
 import { Button } from '@shared/components/ui/button';
 import { 
   Store, 
@@ -24,6 +26,7 @@ export function MainLayout() {
 
   const { user, isAuthenticated, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const { totalItems, openCart } = useCart();
 
   // this is for query search
   const navigate = useNavigate();
@@ -62,7 +65,7 @@ export function MainLayout() {
   return (
     <>
       {/* Top Navbar */}
-      <header className="sticky top-0 backdrop-blur-md w-full border-b border-main-400 bg-surface-raised py-2.5 px-4 md:px-0">
+      <header className="sticky top-0 z-40 backdrop-blur-md w-full border-b border-main-400 bg-surface-raised py-2.5 px-4 md:px-0">
 
         <div className="w-full max-w-full md:max-w-6xl mx-auto items-center flex justify-between
           md:grid md:grid-cols-[23.5%_1fr_180px] gap-4">
@@ -104,11 +107,17 @@ export function MainLayout() {
           {/* 3. DESKTOP ACTIONS & NAVIGATION */}
           <nav className="hidden md:flex items-center justify-start md:justify-end gap-3 shrink-0">
             {/* Cart Button */}
-            <Button variant="secondary" size="icon" className="relative h-9 w-9 cursor-pointer" title="Shopping Cart">
+            <Button
+              variant="secondary"
+              size="icon"
+              onClick={openCart}
+              className="relative h-9 w-9 cursor-pointer"
+              title="Shopping Cart"
+            >
               <ShoppingCart className="h-4.5 w-4.5 text-content-main" />
               <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center 
                 rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                0
+                {totalItems}
               </span>
             </Button>
 
@@ -185,10 +194,16 @@ export function MainLayout() {
 
           {/* 4. MOBILE CONTROLS */}
           <div className="flex md:hidden items-center gap-2">
-            <Button variant="secondary" size="icon" className="relative h-9 w-9 cursor-pointer">
+            <Button
+              variant="secondary"
+              size="icon"
+              onClick={openCart}
+              className="relative h-9 w-9 cursor-pointer"
+              title="Shopping Cart"
+            >
               <ShoppingCart className="h-5 w-5 text-content-main" />
               <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
-                0
+                {totalItems}
               </span>
             </Button>
 
@@ -204,15 +219,10 @@ export function MainLayout() {
 
         </div>
 
-
-
         {/* 5. MOBILE DROPDOWN MENU */}
         {isMobileMenuOpen && (
           <div className="md:hidden pt-4 pb-2 border-t border-border mt-3 flex flex-col gap-4">
-
-
             <CategoryDropdownTree />
-
 
             {/* Buscador Mobile */}
             <form onSubmit={handleSearchSubmit} className="flex items-center bg-surface-muted border 
@@ -229,20 +239,6 @@ export function MainLayout() {
                 <Search className="h-4 w-4" />
               </Button>
             </form>
-
-            {/* Selector de Categorías en Mobile
-            <div className="flex flex-col gap-1">
-              <span className="text-xs font-semibold text-content-muted">Buscar por categoría:</span>
-              <select
-                value={selectedCategory}
-                onChange={(e) => setSelectedCategory(e.target.value)}
-                className="bg-surface-muted border border-border rounded-md p-2 text-xs text-content-main"
-              >
-                {categories.map((cat) => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
-              </select>
-            </div> */}
 
             {/* Links de Usuario en Mobile */}
             {isAuthenticated ? (
@@ -288,7 +284,6 @@ export function MainLayout() {
                 </Link>
               )}
             </div>
-
           </div>
         )}
       </header>
@@ -298,6 +293,9 @@ export function MainLayout() {
         max-w-full md:max-w-6xl mx-auto py-6 md:py-8 space-y-6">
         <Outlet />
       </main>
+
+      {/* Slide-over Cart Modal */}
+      <CartDrawer />
     </>
   );
 }
