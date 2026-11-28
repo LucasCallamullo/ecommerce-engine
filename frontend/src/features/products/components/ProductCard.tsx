@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingCart, Maximize2, Image as ImageIcon } from 'lucide-react';
+import { ShoppingCart, Maximize2, Image as ImageIcon, Loader2 } from 'lucide-react';
 
 import { Button } from '@shared/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@shared/components/ui/card';
+import { useCart } from '@features/carts/hooks/useCart';
 
 import { ProductVariant } from '@products/types/productTypes';
 
@@ -13,6 +15,9 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ variant, mainImage, slug }: ProductCardProps) {
+  const { addItem } = useCart();
+  const [isAdding, setIsAdding] = useState(false);
+
   const formatPrice = (amount: number) => {
     return new Intl.NumberFormat('es-AR', {
       style: 'currency',
@@ -30,6 +35,22 @@ export function ProductCard({ variant, mainImage, slug }: ProductCardProps) {
     e.preventDefault();
     e.stopPropagation();
     alert('openmodal');
+  };
+
+  const handleAddToCart = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (isOutOfStock || isAdding) return;
+
+    setIsAdding(true);
+    try {
+      // Adds 1 unit and automatically opens CartDrawer
+      await addItem(variant.id, 1, true);
+    } catch {
+      // Error state is already captured and displayed inside CartContext / CartDrawer
+    } finally {
+      setIsAdding(false);
+    }
   };
 
   return (
@@ -122,12 +143,18 @@ export function ProductCard({ variant, mainImage, slug }: ProductCardProps) {
       {/* FOOTER: Botón Violeta Compacto */}
       <CardFooter className="p-3 pt-0 flex items-center justify-center">
         <Button
-          disabled={isOutOfStock}
+          type="button"
+          disabled={isOutOfStock || isAdding}
+          onClick={handleAddToCart}
           className="w-full gap-1.5 bg-violet-600 hover:bg-violet-500 text-white font-bold 
             text-xs h-8 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
-          <ShoppingCart className="h-3.5 w-3.5" />
-          {isOutOfStock ? 'Sin Stock' : 'Agregar'}
+          {isAdding ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          ) : (
+            <ShoppingCart className="h-3.5 w-3.5" />
+          )}
+          {isOutOfStock ? 'Sin Stock' : isAdding ? 'Agregando...' : 'Agregar'}
         </Button>
       </CardFooter>
     </Card>

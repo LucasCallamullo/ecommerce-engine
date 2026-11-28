@@ -11,8 +11,10 @@ import {
   Minus,
   Plus,
   Sparkles,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '@shared/components/ui/button';
+import { useCart } from '@features/carts/hooks/useCart';
 import { useProductDetail } from '../hooks/useProducts';
 
 export function ProductDetailPage() {
@@ -20,9 +22,12 @@ export function ProductDetailPage() {
   const { product, selectedVariant, selectVariant, isLoading, error } =
     useProductDetail(productSlug);
 
-  const [quantity, setQuantity] = useState<number>(1);
+  const { addItem } = useCart();
 
-  // Reinicia la cantidad a 1 cuando cambia la variante seleccionada
+  const [quantity, setQuantity] = useState<number>(1);
+  const [isAdding, setIsAdding] = useState<boolean>(false);
+
+  // Resets the quantity to 1 when the selected variant changes
   useEffect(() => {
     setQuantity(1);
   }, [selectedVariant?.id]);
@@ -75,6 +80,19 @@ export function ProductDetailPage() {
   const handleDecreaseQty = () => setQuantity((prev) => Math.max(1, prev - 1));
   const handleIncreaseQty = () =>
     setQuantity((prev) => Math.min(selectedVariant.stock, prev + 1));
+
+  const handleAddToCart = async () => {
+    if (isOutOfStock || isAdding) return;
+
+    setIsAdding(true);
+    try {
+      await addItem(selectedVariant.id, quantity, true);
+    } catch {
+      // Error is already captured in CartContext and shown inside CartDrawer
+    } finally {
+      setIsAdding(false);
+    }
+  };
 
   return (
     <div className="px-4 md:px-0 space-y-3">
@@ -346,11 +364,21 @@ export function ProductDetailPage() {
 
               {/* CTA Principal */}
               <Button
-                disabled={isOutOfStock}
+                type="button"
+                disabled={isOutOfStock || isAdding}
+                onClick={handleAddToCart}
                 className="flex-1 h-11 gap-2 text-sm font-semibold cursor-pointer shadow-sm"
               >
-                <ShoppingCart className="h-4 w-4" />
-                {isOutOfStock ? 'Sin stock disponible' : 'Agregar al carrito'}
+                {isAdding ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <ShoppingCart className="h-4 w-4" />
+                )}
+                {isOutOfStock
+                  ? 'Sin stock disponible'
+                  : isAdding
+                    ? 'Agregando...'
+                    : 'Agregar al carrito'}
               </Button>
             </div>
 
