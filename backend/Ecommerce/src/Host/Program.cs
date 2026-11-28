@@ -19,7 +19,6 @@ using Ecommerce.Products.Application;
 using Ecommerce.Products.Infrastructure;
 
 using Ecommerce.Carts.Application;
-using Ecommerce.Carts.Infrastructure;
 
 
 var builder = WebApplication.CreateBuilder(args);
