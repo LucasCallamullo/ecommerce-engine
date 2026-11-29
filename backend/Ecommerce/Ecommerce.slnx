@@ -1,78 +1,46 @@
 <Solution>
-  <!-- Main source code folder -->
+  <!-- Host & Shared Kernel -->
   <Folder Name="/src/">
-    <!-- Central Entry Point / Gateway API Project -->
     <Project Path="src/Host/Ecommerce.Host.csproj" />
-    <!-- Shared Kernel Project (Cross-cutting infrastructure, utilities, base classes) -->
     <Project Path="src/Shared/Ecommerce.Shared.csproj" />
   </Folder>
 
-  <!-- Root folder for feature modules -->
-  <Folder Name="/src/Modules/" />
-  <Folder Name="/src/Modules/Auth/" />
-  <Folder Name="/src/Modules/Auth/API/">
+  <!-- Feature Modules -->
+  <Folder Name="/src/Modules/Auth/">
     <Project Path="src/Modules/Auth/API/Ecommerce.Auth.API.csproj" />
-  </Folder>
-  <Folder Name="/src/Modules/Auth/Application/">
     <Project Path="src/Modules/Auth/Application/Ecommerce.Auth.Application.csproj" />
-  </Folder>
-  <Folder Name="/src/Modules/Auth/Infrastructure/">
     <Project Path="src/Modules/Auth/Infrastructure/Ecommerce.Auth.Infrastructure.csproj" />
   </Folder>
-  
-  <Folder Name="/src/Modules/Carts/" />
-  <Folder Name="/src/Modules/Carts/API/">
+
+  <Folder Name="/src/Modules/Carts/">
     <Project Path="src/Modules/Carts/API/Ecommerce.Carts.API.csproj" />
-  </Folder>
-  <Folder Name="/src/Modules/Carts/Application/">
     <Project Path="src/Modules/Carts/Application/Ecommerce.Carts.Application.csproj" />
-  </Folder>
-  <Folder Name="/src/Modules/Carts/Domain/">
+    <Project Path="src/Modules/Carts/Contracts/Ecommerce.Carts.Contracts.csproj" />
     <Project Path="src/Modules/Carts/Domain/Ecommerce.Carts.Domain.csproj" />
-  </Folder>
-  <Folder Name="/src/Modules/Carts/Infrastructure/">
     <Project Path="src/Modules/Carts/Infrastructure/Ecommerce.Carts.Infrastructure.csproj" />
   </Folder>
 
-  <!-- Product Bounded Context / Module -->
   <Folder Name="/src/Modules/Products/">
-    <!-- Presentation Layer: Endpoints and Controllers for the Product module -->
     <Project Path="src/Modules/Products/API/Ecommerce.Products.API.csproj" />
-    <!-- Application Layer: Business logic, Services, DTOs, and Validators -->
     <Project Path="src/Modules/Products/Application/Ecommerce.Products.Application.csproj" />
-    <!-- Domain Layer: Core Entities, Enums, Value Objects, and Domain Logic -->
+    <Project Path="src/Modules/Products/Contracts/Ecommerce.Products.Contracts.csproj" />
     <Project Path="src/Modules/Products/Domain/Ecommerce.Products.Domain.csproj" />
-
     <Project Path="src/Modules/Products/Infrastructure/Ecommerce.Products.Infrastructure.csproj" />
   </Folder>
 
-  <!-- Users Bounded Context / Module -->
-  <Folder Name="/src/Modules/Users/" />
-  <Folder Name="/src/Modules/Users/API/">
+  <Folder Name="/src/Modules/Users/">
     <Project Path="src/Modules/Users/API/Ecommerce.Users.API.csproj" />
-  </Folder>
-  <Folder Name="/src/Modules/Users/Application/">
     <Project Path="src/Modules/Users/Application/Ecommerce.Users.Application.csproj" />
-  </Folder>
-  <Folder Name="/src/Modules/Users/Domain/">
+    <Project Path="src/Modules/Users/Contracts/Ecommerce.Users.Contracts.csproj" />
     <Project Path="src/Modules/Users/Domain/Ecommerce.Users.Domain.csproj" />
-  </Folder>
-  <Folder Name="/src/Modules/Users/Infrastructure/">
     <Project Path="src/Modules/Users/Infrastructure/Ecommerce.Users.Infrastructure.csproj" />
   </Folder>
 
-  <!-- Automated tests folder -->
+  <!-- Automated Tests -->
   <Folder Name="/tests/">
-    <!-- Unit and Integration Tests for the Product module -->
-    <Project Path="tests/Products/Ecommerce.Products.Tests.csproj" />
-  </Folder>
-  <Folder Name="/tests/Auth/">
     <Project Path="tests/Auth/Ecommerce.Auth.Tests.csproj" />
-  </Folder>
-  <Folder Name="/tests/Carts/">
     <Project Path="tests/Carts/Ecommerce.Carts.Tests.csproj" />
-  </Folder>
-  <Folder Name="/tests/Users/">
+    <Project Path="tests/Products/Ecommerce.Products.Tests.csproj" />
     <Project Path="tests/Users/Ecommerce.Users.Tests.csproj" />
   </Folder>
 </Solution>

@@ -18,8 +18,6 @@
     
     <!-- Reference to Shared Kernel: Provides access to BaseEntity, AppDbContext, and Common Utilities -->
     <ProjectReference Include="..\..\..\Shared\Ecommerce.Shared.csproj" />
-
-    
   </ItemGroup>
 
   <!-- External NuGet Package Dependencies -->
