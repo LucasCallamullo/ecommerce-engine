@@ -10,4 +10,13 @@ public interface IProductContract
         IEnumerable<int> variantIds, 
         CancellationToken ct = default
     );
+
+    // Orders Modules Uses
+    Task<List<VariantOrderDto>> GetVariantsForCheckoutAsync(
+        IEnumerable<int> variantIds, 
+        CancellationToken ct = default
+    );
+
+    Task<bool> ReserveStockAsync(List<StockAdjustmentDto> stocks, CancellationToken ct = default);
+    Task<bool> ReleaseStockAsync(List<StockAdjustmentDto> stocks, CancellationToken ct = default);
 }
