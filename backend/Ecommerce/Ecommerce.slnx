@@ -4,6 +4,7 @@
     <Project Path="src/Host/Ecommerce.Host.csproj" />
     <Project Path="src/Shared/Ecommerce.Shared.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/" />
 
   <!-- Feature Modules -->
   <Folder Name="/src/Modules/Auth/">
@@ -18,6 +19,13 @@
     <Project Path="src/Modules/Carts/Contracts/Ecommerce.Carts.Contracts.csproj" />
     <Project Path="src/Modules/Carts/Domain/Ecommerce.Carts.Domain.csproj" />
     <Project Path="src/Modules/Carts/Infrastructure/Ecommerce.Carts.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Orders/">
+    <Project Path="src/Modules/Orders/API/Ecommerce.Orders.API.csproj" />
+    <Project Path="src/Modules/Orders/Application/Ecommerce.Orders.Application.csproj" />
+    <Project Path="src/Modules/Orders/Contracts/Ecommerce.Orders.Contracts.csproj" />
+    <Project Path="src/Modules/Orders/Domain/Ecommerce.Orders.Domain.csproj" />
+    <Project Path="src/Modules/Orders/Infrastructure/Ecommerce.Orders.Infrastructure.csproj" />
   </Folder>
 
   <Folder Name="/src/Modules/Products/">
@@ -40,6 +48,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/Auth/Ecommerce.Auth.Tests.csproj" />
     <Project Path="tests/Carts/Ecommerce.Carts.Tests.csproj" />
+    <Project Path="tests/Orders/Ecommerce.Orders.Tests.csproj" />
     <Project Path="tests/Products/Ecommerce.Products.Tests.csproj" />
     <Project Path="tests/Users/Ecommerce.Users.Tests.csproj" />
   </Folder>
