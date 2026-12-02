@@ -35,6 +35,11 @@ public interface ICurrentUserProvider
     /// <summary>Gets the unique identifier of the authenticated user, or null if unauthenticated.</summary>
     Guid? UserId { get; }
 
+    /// <summary>Gets the unique identifier of the authenticated user, or throws an unauthorized 
+    /// <see cref="AppException"/> if missing.
+    /// </summary>
+    Guid GetRequiredUserId();
+
     /// <summary>Gets the email address of the authenticated user, or null if unauthenticated.</summary>
     string? Email { get; }
 

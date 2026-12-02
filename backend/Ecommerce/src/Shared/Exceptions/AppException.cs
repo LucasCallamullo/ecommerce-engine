@@ -35,4 +35,14 @@ public class AppException : Exception
         StatusCode = statusCode;
         Errors = errors;
     }
+
+    // Static factory helpers
+    public static AppException BadRequest(string message, List<string>? errors = null) 
+        => new(message, HttpStatusCode.BadRequest, errors);
+
+    public static AppException NotFound(string message) 
+        => new(message, HttpStatusCode.NotFound);
+
+    public static AppException Conflict(string message) 
+        => new(message, HttpStatusCode.Conflict);
 }
