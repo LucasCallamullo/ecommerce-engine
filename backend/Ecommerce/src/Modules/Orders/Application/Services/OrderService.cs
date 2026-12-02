@@ -1,6 +1,5 @@
 namespace Ecommerce.Orders.Application.Services;
 
-
 using Ecommerce.Orders.Application.DTOs.Request;
 using Ecommerce.Orders.Application.DTOs.Response;
 using Ecommerce.Orders.Domain.Entities;
@@ -8,34 +7,29 @@ using Ecommerce.Orders.Domain.Enums;
 
 using Ecommerce.Carts.Contracts.Interfaces;
 using Ecommerce.Products.Contracts.Interfaces;
+using Ecommerce.Products.Contracts.DTOs;
 
 
 using Ecommerce.Shared.Database;
 using Ecommerce.Shared.Exceptions;
 using Microsoft.EntityFrameworkCore;
+using System.Net;
 
-public class OrderService : IOrderService
+public class OrderService(
+    AppDbContext dbContext,
+    ICartContract cartContract,
+    IProductContract productContract) : IOrderService
 {
-    private readonly AppDbContext _dbContext;
-    private readonly ICartContract _cartContract;
-    private readonly IProductContract _productContract;
-
-    public OrderService(
-        AppDbContext dbContext,
-        ICartContract cartContract,
-        IProductContract productContract)
-    {
-        _dbContext = dbContext;
-        _cartContract = cartContract;
-        _productContract = productContract;
-    }
+    private readonly AppDbContext _dbContext = dbContext;
+    private readonly ICartContract _cartContract = cartContract;
+    private readonly IProductContract _productContract = productContract;
 
     public async Task<OrderResponse> CheckoutAsync(Guid userId, OrderRequest request, CancellationToken ct = default)
     {
         var cart = await _cartContract.GetCartByUserIdAsync(userId, ct);
         if (cart is null || cart.Items.Count == 0)
         {
-            throw new BadRequestException("Cannot checkout with an empty cart.");
+            throw new AppException("Cannot checkout with an empty cart.", HttpStatusCode.BadRequest);
         }
 
         var variantIds = cart.Items.Select(i => i.ProductVariantId).Distinct().ToList();
@@ -52,12 +46,18 @@ public class OrderService : IOrderService
         {
             if (!variantMap.TryGetValue(cartItem.ProductVariantId, out var variant) || !variant.IsActive)
             {
-                throw new BadRequestException($"Product variant (ID: {cartItem.ProductVariantId}) is no longer available.");
+                throw new AppException(
+                    $"Product variant (ID: {cartItem.ProductVariantId}) is no longer available.",
+                    HttpStatusCode.BadRequest
+                );
             }
 
             if (variant.AvailableStock < cartItem.Quantity)
             {
-                throw new BadRequestException($"Insufficient stock for '{variant.ProductName} - {variant.VariantName}'. Available: {variant.AvailableStock}.");
+                throw new AppException(
+                    $"Insufficient stock for '{variant.ProductName} - {variant.VariantName}'. Available: {variant.AvailableStock}.",
+                    HttpStatusCode.BadRequest
+                );
             }
 
             var discountPerUnit = Math.Round(variant.UnitPriceArs * (variant.DiscountPercentageArs / 100m), 2);
@@ -153,7 +153,10 @@ public class OrderService : IOrderService
 
         if (order is null)
         {
-            throw new NotFoundException($"Order with ID {orderId} was not found.");
+            throw new AppException(
+                $"Order with ID {orderId} was not found.",
+                HttpStatusCode.NotFound
+            );
         }
 
         return MapToResponse(order);
@@ -167,12 +170,15 @@ public class OrderService : IOrderService
 
         if (order is null)
         {
-            throw new NotFoundException($"Order with ID {orderId} was not found.");
+            throw new AppException($"Order with ID {orderId} was not found.", HttpStatusCode.NotFound);
         }
 
         if (order.Status != OrderStatus.PendingPayment)
         {
-            throw new BadRequestException($"Only orders in '{OrderStatus.PendingPayment}' status can be cancelled.");
+            throw new AppException(
+                $"Only orders in '{OrderStatus.PendingPayment}' status can be cancelled.",
+                HttpStatusCode.BadRequest
+            );
         }
 
         await using var transaction = await _dbContext.Database.BeginTransactionAsync(ct);

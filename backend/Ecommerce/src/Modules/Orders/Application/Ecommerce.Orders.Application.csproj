@@ -4,6 +4,7 @@
     <ProjectReference Include="..\Domain\Ecommerce.Orders.Domain.csproj" />
     <ProjectReference Include="..\Contracts\Ecommerce.Orders.Contracts.csproj" />
     <ProjectReference Include="..\..\..\Shared\Ecommerce.Shared.csproj" />
+    
     <ProjectReference Include="..\..\Carts\Contracts\Ecommerce.Carts.Contracts.csproj" />
     <ProjectReference Include="..\..\Products\Contracts\Ecommerce.Products.Contracts.csproj" />
   </ItemGroup>
