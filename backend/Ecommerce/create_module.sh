@@ -140,7 +140,7 @@ public static class DependencyInjection
 EOF
 
 # Infrastructure
-mkdir -p "${MODULE_PATH}/Infrastructure/Persistence/Configurations"
+mkdir -p "${MODULE_PATH}/Infrastructure/Configurations"
 
 cat <<EOF > "${MODULE_PATH}/Infrastructure/AssemblyReference.cs"
 namespace ${SOLUTION_NAME}.${MODULE_NAME}.Infrastructure;
