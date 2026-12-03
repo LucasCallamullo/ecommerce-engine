@@ -1,0 +1,81 @@
+## + ======================================================= 
+## +               DEFAULT SET UP FOR TESTS
+## + ======================================================= 
+@API_HostAddress = http://localhost:5000
+
+@AuthUrl = {{API_HostAddress}}/api/v1/auth
+@Cart_API = {{API_HostAddress}}/api/v1/cart
+@Variants_API = {{API_HostAddress}}/api/v1/variants
+@Orders_API = {{API_HostAddress}}/api/v1/orders
+
+@ContentType = application/json
+
+### 1. Login User (Obtain JWT Token)
+# @name login
+POST {{AuthUrl}}/login
+Content-Type: {{ContentType}}
+
+{
+  "email": "admin@example.com",
+  "password": "1234"
+}
+
+### Store Tokens for Authentication Flow
+@accessToken = {{login.response.body.data.accessToken}}
+@refreshToken = {{login.response.body.data.refreshToken}}
+@userId = {{login.response.body.data.user.id}}
+
+
+## + ======================================================= 
+## +               DEFAULT CART
+## + ======================================================= 
+
+### 2.1 Get all variants (Check available IDs and stock)
+GET {{Variants_API}}
+
+### 2.2 Get My Cart (Creates an empty cart automatically on first call)
+GET {{Cart_API}}
+Authorization: Bearer {{accessToken}}
+
+### 2.3 Add Item to Cart (Variant ID 1, Quantity 2)
+POST {{Cart_API}}/items
+Authorization: Bearer {{accessToken}}
+Content-Type: {{ContentType}}
+
+{
+  "variantId": 1,
+  "quantity": 2
+}
+
+## + ======================================================= 
+## +               ORDER 
+## + ======================================================= 
+
+### Checkout - Create Order from Active Cart
+POST {{Orders_API}}/checkout
+Authorization: Bearer {{accessToken}}
+Content-Type: {{ContentType}}
+
+{
+  "recipientName": "Lucas Callamullo",
+  "recipientPhone": "+54 9 351 123-4567",
+  "shippingAddress": "Av. Hipólito Yrigoyen 325, Piso 4 Depto B",
+  "shippingCity": "Córdoba",
+  "shippingProvince": "Córdoba",
+  "shippingPostalCode": "5000",
+  "notes": "Timbre 4B, entregar por la tarde"
+}
+
+
+### Get My Orders (Order History)
+GET {{Orders_API}}
+Authorization: Bearer {{accessToken}}
+
+### Get Order By ID
+@orderId = 1
+GET {{Orders_API}}/{{orderId}}
+Authorization: Bearer {{accessToken}}
+
+### Cancel Unpaid Order
+POST {{Orders_API}}/{{orderId}}/cancel
+Authorization: Bearer {{accessToken}}
