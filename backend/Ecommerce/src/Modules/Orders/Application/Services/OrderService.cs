@@ -9,11 +9,13 @@ using Ecommerce.Carts.Contracts.Interfaces;
 using Ecommerce.Products.Contracts.Interfaces;
 using Ecommerce.Products.Contracts.DTOs;
 
+using Ecommerce.Orders.Application.Interfaces;
 
 using Ecommerce.Shared.Database;
 using Ecommerce.Shared.Exceptions;
 using Microsoft.EntityFrameworkCore;
 using System.Net;
+
 
 public class OrderService(
     AppDbContext dbContext,

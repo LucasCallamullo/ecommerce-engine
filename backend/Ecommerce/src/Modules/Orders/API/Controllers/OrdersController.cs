@@ -2,7 +2,7 @@ namespace Ecommerce.Orders.API.Controllers;
 
 using Ecommerce.Orders.Application.DTOs.Request;
 using Ecommerce.Orders.Application.DTOs.Response;
-using Ecommerce.Orders.Application.Services;
+using Ecommerce.Orders.Application.Interfaces;
 
 using Ecommerce.Shared.API;
 using Ecommerce.Shared.Responses;

@@ -1,4 +1,4 @@
-namespace Ecommerce.Orders.Application.Services;
+namespace Ecommerce.Orders.Application.Interfaces;
 
 using Ecommerce.Orders.Application.DTOs.Request;
 using Ecommerce.Orders.Application.DTOs.Response;
