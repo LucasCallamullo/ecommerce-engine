@@ -8,6 +8,8 @@ import { DashboardPage } from '@features/home/pages/DashboardPage';
 import { AuthPage } from '@features/auth/pages/AuthPage';
 import { ProductsPage } from '@features/products/pages/ProductPages';
 import { ProductDetailPage } from '@features/products/pages/ProductDetailPage';
+import { CheckoutPage } from '@features/orders/pages/CheckoutPage';
+import { CartPage } from './features/carts/pages/CartPage';
 
 export function AppRoutes() {
   return (
@@ -29,6 +31,22 @@ export function AppRoutes() {
           element={
             <ProtectedRoute>
               <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/checkout"
+          element={
+            <ProtectedRoute>
+              <CheckoutPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/cart"
+          element={
+            <ProtectedRoute>
+              <CartPage />
             </ProtectedRoute>
           }
         />
