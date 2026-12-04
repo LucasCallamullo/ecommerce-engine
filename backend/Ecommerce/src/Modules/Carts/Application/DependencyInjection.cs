@@ -4,7 +4,10 @@ using FluentValidation;
 using Mapster;
 
 using Ecommerce.Carts.Application.Services.Internals;
+using Ecommerce.Carts.Application.Services.Contracts;
 using Ecommerce.Carts.Application.Interfaces;
+
+using Ecommerce.Carts.Contracts.Interfaces;
 
 namespace Ecommerce.Carts.Application;
 
@@ -14,6 +17,7 @@ public static class DependencyInjection
     {
         // 1. Application Services Registration
         services.AddScoped<ICartService, CartService>();
+        services.AddScoped<ICartContract, CartContract>();
 
         // 2. Automatic scanning of ALL AbstractValidators in the Application assembly
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);

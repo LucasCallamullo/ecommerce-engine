@@ -6,11 +6,11 @@ z_proofs/
 astro/
 astro_first/
 A_Proofs.http
-*.sh
 appsettings.Local.json
 appsettings.Development.local.json
 Migrations/
 Proofs.http
+init_*.sh
 
 ## ==========================================
 ## Dotnet & C# (.NET / Visual Studio / JetBrains)

@@ -20,6 +20,8 @@ using Ecommerce.Products.Infrastructure;
 
 using Ecommerce.Carts.Application;
 
+using Ecommerce.Orders.Application;
+using Ecommerce.Orders.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +36,7 @@ Assembly[] apiAssemblies =
     typeof(Ecommerce.Auth.API.AssemblyReference).Assembly,
     typeof(Ecommerce.Products.API.AssemblyReference).Assembly,
     typeof(Ecommerce.Carts.API.AssemblyReference).Assembly,
+    typeof(Ecommerce.Orders.API.AssemblyReference).Assembly,
     // Future API module assemblies
 ];
 
@@ -42,6 +45,7 @@ builder.Services.AddUsersModule();
 builder.Services.AddAuthModule();
 builder.Services.AddProductModule();
 builder.Services.AddCartsModule();
+builder.Services.AddOrdersModule();
 // Future application module extensions
 
 // 3. Infrastructure Assemblies: EF Core configurations (IEntityTypeConfiguration) per module
@@ -51,6 +55,7 @@ Assembly[] moduleAssemblies =
     typeof(Ecommerce.Auth.Infrastructure.AssemblyReference).Assembly,
     typeof(Ecommerce.Products.Infrastructure.AssemblyReference).Assembly,
     typeof(Ecommerce.Carts.Infrastructure.AssemblyReference).Assembly,
+    typeof(Ecommerce.Orders.Infrastructure.AssemblyReference).Assembly,
     // Future infrastructure module assemblies
 ];
 

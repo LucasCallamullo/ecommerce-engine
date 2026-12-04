@@ -62,6 +62,10 @@
     <ProjectReference Include="..\Modules\Carts\API\Ecommerce.Carts.API.csproj" />
     <ProjectReference Include="..\Modules\Carts\Application\Ecommerce.Carts.Application.csproj" />
     <ProjectReference Include="..\Modules\Carts\Infrastructure\Ecommerce.Carts.Infrastructure.csproj" />
+    
+    <ProjectReference Include="..\Modules\Orders\API\Ecommerce.Orders.API.csproj" />
+    <ProjectReference Include="..\Modules\Orders\Application\Ecommerce.Orders.Application.csproj" />
+    <ProjectReference Include="..\Modules\Orders\Infrastructure\Ecommerce.Orders.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

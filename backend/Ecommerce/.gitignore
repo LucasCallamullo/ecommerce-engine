@@ -50,7 +50,7 @@ z_proofs/
 astro/
 astro_first/
 A_Proofs.http
-*.sh
+init_*.sh
 appsettings.Local.json
 appsettings.Development.local.json
 Migrations/

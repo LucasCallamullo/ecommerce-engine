@@ -3,6 +3,8 @@ namespace Ecommerce.Shared.Auth.Services;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Ecommerce.Shared.Auth.Interfaces;
+using Ecommerce.Shared.Exceptions;
+using System.Net;
 
 /// <summary>
 /// Resolves current user context properties from the active HTTP request's ClaimsPrincipal.
@@ -30,6 +32,9 @@ public class CurrentUserProvider(IHttpContextAccessor httpContextAccessor) : ICu
             return Guid.TryParse(idClaim, out var userId) ? userId : null;
         }
     }
+
+    public Guid GetRequiredUserId() =>
+        UserId ?? throw new AppException("User identifier claim is missing from token.", HttpStatusCode.Unauthorized);
 
     /// <summary>
     /// Resolves the email claim from the current user's token context.

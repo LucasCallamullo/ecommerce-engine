@@ -10,7 +10,6 @@ using Ecommerce.Products.Application.Interfaces;
 
 using Ecommerce.Shared.API;
 using Ecommerce.Shared.Responses;
-
 using Ecommerce.Shared.Auth.Constants;
 
 /// <summary>REST API Controller managing catalog brand operations.</summary>
