@@ -68,6 +68,15 @@ export function CartDrawer() {
     }
   };
 
+  const handleCartPage = () => {
+    closeCart();
+    if (!isAuthenticated) {
+      navigate('/login?redirect=/checkout');
+    } else {
+      navigate('/cart');
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       {/* Backdrop Overlay */}
@@ -211,15 +220,28 @@ export function CartDrawer() {
               </div>
             </div>
 
-            <Button
-              type="button"
-              disabled={isUpdating || cart.hasStockIssues}
-              onClick={handleCheckout}
-              className="w-full h-10 bg-primary hover:bg-primary-hover text-primary-foreground font-semibold gap-2 cursor-pointer"
-            >
-              <span>{isAuthenticated ? 'Iniciar compra' : 'Ingresar para comprar'}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Button>
+            <div className='w-full flex gap-2.5 max-w-full'>
+              <Button
+                type="button"
+                disabled={isUpdating}
+                onClick={handleCartPage}
+                className="w-1/2 h-10 bg-surface-muted hover:bg-primary-hover text-black  hover:text-white
+                  font-semibold gap-2 cursor-pointer border border-primary-hover"
+              >
+                <span>{isAuthenticated ? 'Ver Carrito' : 'Ingresar para comprar'}</span>
+                <ShoppingCart className="h-4 w-4" />
+              </Button>
+
+              <Button
+                type="button"
+                disabled={isUpdating || cart.hasStockIssues}
+                onClick={handleCheckout}
+                className="w-1/2 h-10 bg-primary hover:bg-primary-hover text-primary-foreground font-semibold gap-2 cursor-pointer"
+              >
+                <span>{isAuthenticated ? 'Iniciar compra' : 'Ingresar para comprar'}</span>
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
         )}
       </aside>
