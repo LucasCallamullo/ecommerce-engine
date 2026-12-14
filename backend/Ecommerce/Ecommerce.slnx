@@ -20,12 +20,21 @@
     <Project Path="src/Modules/Carts/Domain/Ecommerce.Carts.Domain.csproj" />
     <Project Path="src/Modules/Carts/Infrastructure/Ecommerce.Carts.Infrastructure.csproj" />
   </Folder>
+  
   <Folder Name="/src/Modules/Orders/">
     <Project Path="src/Modules/Orders/API/Ecommerce.Orders.API.csproj" />
     <Project Path="src/Modules/Orders/Application/Ecommerce.Orders.Application.csproj" />
     <Project Path="src/Modules/Orders/Contracts/Ecommerce.Orders.Contracts.csproj" />
     <Project Path="src/Modules/Orders/Domain/Ecommerce.Orders.Domain.csproj" />
     <Project Path="src/Modules/Orders/Infrastructure/Ecommerce.Orders.Infrastructure.csproj" />
+  </Folder>
+
+  <Folder Name="/src/Modules/Payments/">
+    <Project Path="src/Modules/Payments/API/Ecommerce.Payments.API.csproj" />
+    <Project Path="src/Modules/Payments/Application/Ecommerce.Payments.Application.csproj" />
+    <Project Path="src/Modules/Payments/Contracts/Ecommerce.Payments.Contracts.csproj" />
+    <Project Path="src/Modules/Payments/Domain/Ecommerce.Payments.Domain.csproj" />
+    <Project Path="src/Modules/Payments/Infrastructure/Ecommerce.Payments.Infrastructure.csproj" />
   </Folder>
 
   <Folder Name="/src/Modules/Products/">
@@ -49,6 +58,7 @@
     <Project Path="tests/Auth/Ecommerce.Auth.Tests.csproj" />
     <Project Path="tests/Carts/Ecommerce.Carts.Tests.csproj" />
     <Project Path="tests/Orders/Ecommerce.Orders.Tests.csproj" />
+    <Project Path="tests/Payments/Ecommerce.Payments.Tests.csproj" />
     <Project Path="tests/Products/Ecommerce.Products.Tests.csproj" />
     <Project Path="tests/Users/Ecommerce.Users.Tests.csproj" />
   </Folder>

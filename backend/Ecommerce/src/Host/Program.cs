@@ -21,7 +21,10 @@ using Ecommerce.Products.Infrastructure;
 using Ecommerce.Carts.Application;
 
 using Ecommerce.Orders.Application;
-using Ecommerce.Orders.Infrastructure;
+// using Ecommerce.Orders.Infrastructure;
+
+using Ecommerce.Payments.Application;
+using Ecommerce.Payments.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,6 +40,7 @@ Assembly[] apiAssemblies =
     typeof(Ecommerce.Products.API.AssemblyReference).Assembly,
     typeof(Ecommerce.Carts.API.AssemblyReference).Assembly,
     typeof(Ecommerce.Orders.API.AssemblyReference).Assembly,
+    typeof(Ecommerce.Payments.API.AssemblyReference).Assembly,
     // Future API module assemblies
 ];
 
@@ -46,6 +50,7 @@ builder.Services.AddAuthModule();
 builder.Services.AddProductModule();
 builder.Services.AddCartsModule();
 builder.Services.AddOrdersModule();
+builder.Services.AddPaymentsModule();
 // Future application module extensions
 
 // 3. Infrastructure Assemblies: EF Core configurations (IEntityTypeConfiguration) per module
@@ -56,12 +61,14 @@ Assembly[] moduleAssemblies =
     typeof(Ecommerce.Products.Infrastructure.AssemblyReference).Assembly,
     typeof(Ecommerce.Carts.Infrastructure.AssemblyReference).Assembly,
     typeof(Ecommerce.Orders.Infrastructure.AssemblyReference).Assembly,
+    typeof(Ecommerce.Payments.Infrastructure.AssemblyReference).Assembly,
     // Future infrastructure module assemblies
 ];
 
 //! Add services from Infrastructure/DependencyInjection.cs only for database seeding
 builder.Services.AddUsersInfrastructure();
 builder.Services.AddProductsInfrastructure();
+builder.Services.AddPaymentsInfrastructure(builder.Configuration);
 // builder.Services.AddProductsInfrastructure();
 
 // Register custom CORS policy
