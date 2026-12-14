@@ -125,45 +125,10 @@ public class OrderService(
 
         await transaction.CommitAsync(ct);
 
-        return MapToResponse(order);
+        return MapToOrderResponse(order);
     }
 
-    public async Task<List<OrderSummaryResponse>> GetMyOrdersAsync(Guid userId, CancellationToken ct = default)
-    {
-        return await _dbContext.Set<Order>()
-            .AsNoTracking()
-            .Where(o => o.UserId == userId)
-            .OrderByDescending(o => o.CreatedAt)
-            .Select(o => new OrderSummaryResponse(
-                o.Id,
-                o.OrderNumber,
-                o.Status,
-                o.TotalAmountArs,
-                o.Items.Sum(i => i.Quantity),
-                o.ExpiresAt,
-                o.CreatedAt
-            ))
-            .ToListAsync(ct);
-    }
-
-    public async Task<OrderResponse> GetOrderByIdAsync(Guid userId, int orderId, CancellationToken ct = default)
-    {
-        var order = await _dbContext.Set<Order>()
-            .AsNoTracking()
-            .Include(o => o.Items)
-            .FirstOrDefaultAsync(o => o.Id == orderId && o.UserId == userId, ct);
-
-        if (order is null)
-        {
-            throw new AppException(
-                $"Order with ID {orderId} was not found.",
-                HttpStatusCode.NotFound
-            );
-        }
-
-        return MapToResponse(order);
-    }
-
+    
     public async Task CancelOrderAsync(Guid userId, int orderId, CancellationToken ct = default)
     {
         var order = await _dbContext.Set<Order>()
@@ -204,6 +169,67 @@ public class OrderService(
         await transaction.CommitAsync(ct);
     }
 
+    //? ==========================================================================
+    //?            GETTERS
+    //? ==========================================================================
+
+    public async Task<List<OrderSummaryResponse>> GetAllOrdersAsync(CancellationToken ct = default)
+    {
+        return await _dbContext.Set<Order>()
+            .AsNoTracking()
+            .OrderByDescending(o => o.CreatedAt)
+            .Select(o => new OrderSummaryResponse(
+                o.Id,
+                o.OrderNumber,
+                o.Status,
+                o.TotalAmountArs,
+                o.Items.Sum(i => i.Quantity),
+                o.ExpiresAt,
+                o.CreatedAt
+            ))
+            .ToListAsync(ct);
+    }
+
+    public async Task<List<OrderSummaryResponse>> GetMyOrdersAsync(Guid userId, CancellationToken ct = default)
+    {
+        return await _dbContext.Set<Order>()
+            .AsNoTracking()
+            .Where(o => o.UserId == userId)
+            .OrderByDescending(o => o.CreatedAt)
+            .Select(o => new OrderSummaryResponse(
+                o.Id,
+                o.OrderNumber,
+                o.Status,
+                o.TotalAmountArs,
+                o.Items.Sum(i => i.Quantity),
+                o.ExpiresAt,
+                o.CreatedAt
+            ))
+            .ToListAsync(ct);
+    }
+
+    public async Task<OrderResponse> GetOrderByIdAsync(
+        Guid userId,
+        int orderId,
+        bool isAdmin = false,
+        CancellationToken ct = default)
+    {
+        var order = await _dbContext.Set<Order>()
+            .AsNoTracking()
+            .Include(o => o.Items)
+            .FirstOrDefaultAsync(o => o.Id == orderId && (isAdmin || o.UserId == userId), ct)
+            ?? throw new AppException(
+                $"Order with ID {orderId} was not found.",
+                HttpStatusCode.NotFound
+            );
+
+        return MapToOrderResponse(order);
+    }
+
+    //? ================================================================
+    //?    PRIVATE METHODS
+    //? ================================================================
+
     private static string GenerateOrderNumber()
     {
         var datePart = DateTime.UtcNow.ToString("yyyyMMdd");
@@ -211,7 +237,7 @@ public class OrderService(
         return $"ORD-{datePart}-{randomPart}";
     }
 
-    private static OrderResponse MapToResponse(Order order) => new(
+    private static OrderResponse MapToOrderResponse(Order order) => new(
         order.Id,
         order.OrderNumber,
         order.Status,
