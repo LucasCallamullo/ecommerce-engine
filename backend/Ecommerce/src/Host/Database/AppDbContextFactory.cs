@@ -37,6 +37,7 @@ public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
             typeof(Products.Infrastructure.AssemblyReference).Assembly,
             typeof(Carts.Infrastructure.AssemblyReference).Assembly,
             typeof(Orders.Infrastructure.AssemblyReference).Assembly,
+            typeof(Payments.Infrastructure.AssemblyReference).Assembly,
         };
         return new AppDbContext(optionsBuilder.Options, moduleAssemblies);
     }

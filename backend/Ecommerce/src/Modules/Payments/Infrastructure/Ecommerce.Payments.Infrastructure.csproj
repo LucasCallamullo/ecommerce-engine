@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\Ecommerce.Payments.Domain.csproj" />
+    <ProjectReference Include="..\Application\Ecommerce.Payments.Application.csproj" />
+
+    <ProjectReference Include="..\..\..\Modules\Orders\Contracts\Ecommerce.Orders.Contracts.csproj" />
+
+    <ProjectReference Include="..\..\..\Shared\Ecommerce.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="mercadopago-sdk" Version="3.8.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>

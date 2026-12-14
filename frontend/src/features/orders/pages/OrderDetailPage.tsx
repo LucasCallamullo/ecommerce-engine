@@ -1,5 +1,4 @@
 // src/features/orders/pages/OrderDetailPage.tsx
-// src/features/orders/pages/OrderDetailPage.tsx
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -7,6 +6,7 @@ import {
   ArrowLeft,
   Calendar,
   Clock,
+  CreditCard,
   Loader2,
   MapPin,
   Package,
@@ -15,6 +15,7 @@ import {
   User,
   XCircle,
 } from 'lucide-react';
+import { paymentService } from '@features/payments/services/paymentService';
 import { orderService } from '../services/orderService';
 import { OrderResponse, OrderStatus } from '../types/orderTypes';
 
@@ -65,6 +66,7 @@ export function OrderDetailPage() {
 
   const [order, setOrder] = useState<OrderResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isPaying, setIsPaying] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -86,6 +88,27 @@ export function OrderDetailPage() {
       })
       .finally(() => setIsLoading(false));
   }, [orderId, navigate]);
+
+  const handlePayWithMercadoPago = async () => {
+    if (!order || order.status !== 'PendingPayment') return;
+
+    setError(null);
+    setIsPaying(true);
+
+    try {
+      const preference = await paymentService.createCheckoutPreference(
+        order.id
+      );
+      // window.location.href = preference.sandboxInitPoint || preference.initPoint;
+      window.location.href = preference.initPoint || preference.sandboxInitPoint;
+    } catch (err: unknown) {
+      const message =
+        (err as { response?: { data?: { message?: string } } })?.response?.data
+          ?.message || 'Failed to initiate Mercado Pago checkout.';
+      setError(message);
+      setIsPaying(false);
+    }
+  };
 
   const handleCancelOrder = async () => {
     if (!order || order.status !== 'PendingPayment') return;
@@ -172,7 +195,7 @@ export function OrderDetailPage() {
         {order.status === 'PendingPayment' && (
           <button
             type="button"
-            disabled={isCancelling}
+            disabled={isCancelling || isPaying}
             onClick={handleCancelOrder}
             className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -350,6 +373,27 @@ export function OrderDetailPage() {
               <span>${order.totalAmountArs.toLocaleString('es-AR')} ARS</span>
             </div>
           </div>
+
+          {order.status === 'PendingPayment' && (
+            <button
+              type="button"
+              disabled={isPaying || isCancelling}
+              onClick={handlePayWithMercadoPago}
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sky-500 px-4 py-3 text-sm font-medium text-white transition hover:bg-sky-600 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isPaying ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Redirecting to Mercado Pago...
+                </>
+              ) : (
+                <>
+                  <CreditCard className="h-4 w-4" />
+                  Pay with Mercado Pago
+                </>
+              )}
+            </button>
+          )}
 
           {order.paidAt && (
             <p className="mt-4 border-t border-neutral-200 pt-3 text-xs text-emerald-700">
