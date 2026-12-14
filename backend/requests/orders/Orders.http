@@ -10,7 +10,7 @@
 
 @ContentType = application/json
 
-### 1. Login User (Obtain JWT Token)
+### 1. Login User (Obtain JWT Token)  admin/user to proofs
 # @name login
 POST {{AuthUrl}}/login
 Content-Type: {{ContentType}}
@@ -71,8 +71,12 @@ Content-Type: {{ContentType}}
 GET {{Orders_API}}
 Authorization: Bearer {{accessToken}}
 
+### Get My Orders (ALL - ONLY ADMIN)
+GET {{Orders_API}}/all
+Authorization: Bearer {{accessToken}}
+
 ### Get Order By ID
-@orderId = 1
+@orderId = 2
 GET {{Orders_API}}/{{orderId}}
 Authorization: Bearer {{accessToken}}
 

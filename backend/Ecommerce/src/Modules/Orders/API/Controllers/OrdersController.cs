@@ -8,6 +8,7 @@ using Ecommerce.Shared.API;
 using Ecommerce.Shared.Responses;
 using Ecommerce.Shared.Auth.Constants;
 using Ecommerce.Shared.Auth.Interfaces;
+using Ecommerce.Shared.Auth.Enums;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -31,6 +32,20 @@ public class OrdersController(IOrderService orderService, ICurrentUserProvider c
         return CreatedAtAction(nameof(GetOrderById), new { orderId = result.Id }, result);
     }
 
+    /// <summary>Cancels an unpaid order and releases reserved stock.</summary>
+    [HttpPost("{orderId:int}/cancel")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    public async Task<IActionResult> CancelOrder(int orderId, CancellationToken ct)
+    {
+        var userId = _currentUserProvider.GetRequiredUserId();
+        await _orderService.CancelOrderAsync(userId, orderId, ct);
+        return NoContent();
+    }
+
+    //? ==========================================================================
+    //?            GETTERS
+    //? ==========================================================================
+
     /// <summary>Retrieves the authenticated user's order history.</summary>
     [HttpGet]
     [ProducesResponseType(typeof(List<OrderSummaryResponse>), StatusCodes.Status200OK)]
@@ -41,23 +56,24 @@ public class OrdersController(IOrderService orderService, ICurrentUserProvider c
         return Ok(orders);
     }
 
+    /// <summary>Retrieves all orders in the system (Admin only).</summary>
+    [HttpGet("all")] // o [HttpGet("/api/v1/admin/orders")]
+    [Authorize(Roles = UserRoles.Admin)]
+    [ProducesResponseType(typeof(List<OrderSummaryResponse>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAllOrders(CancellationToken ct)
+    {
+        var orders = await _orderService.GetAllOrdersAsync(ct);
+        return Ok(orders);
+    }
+
     /// <summary>Retrieves detailed information and line items for a specific order.</summary>
     [HttpGet("{orderId:int}")]
     [ProducesResponseType(typeof(OrderResponse), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetOrderById(int orderId, CancellationToken ct)
     {
         var userId = _currentUserProvider.GetRequiredUserId();
-        var order = await _orderService.GetOrderByIdAsync(userId, orderId, ct);
+        bool isAdmin = _currentUserProvider.IsAdmin;
+        var order = await _orderService.GetOrderByIdAsync(userId, orderId, isAdmin, ct);
         return Ok(order);
-    }
-
-    /// <summary>Cancels an unpaid order and releases reserved stock.</summary>
-    [HttpPost("{orderId:int}/cancel")]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    public async Task<IActionResult> CancelOrder(int orderId, CancellationToken ct)
-    {
-        var userId = _currentUserProvider.GetRequiredUserId();
-        await _orderService.CancelOrderAsync(userId, orderId, ct);
-        return NoContent();
     }
 }
