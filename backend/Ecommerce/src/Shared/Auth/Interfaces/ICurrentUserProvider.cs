@@ -1,5 +1,7 @@
 namespace Ecommerce.Shared.Auth.Interfaces;
 
+using Ecommerce.Shared.Auth.Enums;
+
 /// <summary>
 /// Contract for accessing the current authenticated user's context extracted from the JWT bearer token.
 /// Provides a decoupled mechanism for modules to query user identity without direct HttpContext dependencies.
@@ -45,4 +47,13 @@ public interface ICurrentUserProvider
 
     /// <summary>Gets a value indicating whether the current request is authenticated.</summary>
     bool IsAuthenticated { get; }
+
+    /// <summary>Gets the role names assigned to the authenticated user.</summary>
+    IReadOnlyList<string> Roles { get; }
+
+    /// <summary>Determines whether the authenticated user belongs to the specified role.</summary>
+    bool IsInRole(UserRoleEnum role);
+
+    /// <summary>Indicates whether the authenticated user holds the <see cref="UserRoleEnum.Admin"/> role.</summary>
+    bool IsAdmin { get; }
 }
