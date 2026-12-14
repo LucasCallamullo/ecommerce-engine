@@ -16,6 +16,15 @@ export const orderService = {
     return data.data!;
   },
 
+  getAllOrders: async (): Promise<OrderSummaryResponse[]> => {
+    const { data } = await apiClient.get<
+      OrderSummaryResponse[] | { data: OrderSummaryResponse[] }
+    >('/v1/orders/all'); 
+    return 'data' in data && Array.isArray(data.data)
+      ? data.data
+      : (data as OrderSummaryResponse[]);
+  },
+
   getMyOrders: async (): Promise<OrderSummaryResponse[]> => {
     const { data } = await apiClient.get<ApiResponse<OrderSummaryResponse[]>>(
       '/v1/orders'

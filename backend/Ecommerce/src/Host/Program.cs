@@ -26,6 +26,10 @@ using Ecommerce.Orders.Application;
 using Ecommerce.Payments.Application;
 using Ecommerce.Payments.Infrastructure;
 
+using DotNetEnv;
+// TraversePath() searches for the .env file by moving up through folders, starting from bin/Debug/net10.0, until it is found.
+Env.TraversePath().Load();
+
 var builder = WebApplication.CreateBuilder(args);
 
 // =============================================================================

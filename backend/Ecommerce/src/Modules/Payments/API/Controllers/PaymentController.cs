@@ -35,11 +35,20 @@ public class PaymentsController(
         [FromQuery] string? id,
         CancellationToken ct)
     {
+        Console.WriteLine("==================================================");
+        Console.WriteLine("   WEBHOOK DE MERCADO PAGO RECIBIDO!");
+        Console.WriteLine($"   Topic/Type: {payload?.Type ?? topic} | ID: {payload?.Data?.Id ?? id}");
+        Console.WriteLine("==================================================");
+
         await paymentService.ProcessWebhookAsync(
             payload ?? new MercadoPagoWebhookRequest(null, null, null, null),
             topic,
             id,
             ct);
+
+        Console.WriteLine("==================================================");
+        Console.WriteLine("   PAGO PROCESADO / ACTUALIZADO EN BASE DE DATOS");
+        Console.WriteLine("==================================================");
 
         return Ok();
     }
