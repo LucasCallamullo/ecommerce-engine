@@ -1,13 +1,12 @@
-using Microsoft.Extensions.DependencyInjection;
-
 namespace Ecommerce.Orders.Application;
+
+using Microsoft.Extensions.DependencyInjection;
 
 using Ecommerce.Orders.Application.Services;
 using Ecommerce.Orders.Application.Interfaces;
 using FluentValidation;
 
-// using Ecommerce.Orders.Contracts.Interfaces;
-// using Ecommerce.Orders.Application.Services.Contracts;
+using Ecommerce.Orders.Contracts.Interfaces;
 
 
 public static class DependencyInjection
@@ -17,6 +16,7 @@ public static class DependencyInjection
             {
         // 1. Application Services Registration
         services.AddScoped<IOrderService, OrderService>();
+        services.AddScoped<IOrderContract, OrderContractService>();
 
         // contracts to other models
         // services.AddScoped<IProductContract, ProductContract>();
