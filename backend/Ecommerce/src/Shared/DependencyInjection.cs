@@ -13,7 +13,16 @@ public static class SharedServiceExtensions
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var redisConnection = configuration.GetConnectionString("Redis") ?? "localhost:6379";
+        var redisConnection = configuration.GetConnectionString("Redis");
+
+        // Graceful fallback: when no Redis connection string is provided (e.g., single-instance free-tier hosting),
+        // fall back to in-memory distributed cache to avoid TCP connection timeouts and keep zero-latency caching.
+        if (string.IsNullOrWhiteSpace(redisConnection))
+        {
+            services.AddDistributedMemoryCache();
+            services.AddScoped<ICacheService, RedisCacheService>();
+            return services;
+        }
 
         services.AddSingleton<IConnectionMultiplexer>(_ =>
         {
