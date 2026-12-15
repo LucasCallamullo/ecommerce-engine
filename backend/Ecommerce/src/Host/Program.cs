@@ -10,6 +10,8 @@ using Ecommerce.Shared.Auth.Extensions;
 using Ecommerce.Shared.API;
 using Ecommerce.Shared.Filters;
 
+using Ecommerce.Shared.DependencyInjection;
+
 using Ecommerce.Auth.Application;
 
 using Ecommerce.Users.Application;
@@ -74,6 +76,7 @@ builder.Services.AddUsersInfrastructure();
 builder.Services.AddProductsInfrastructure();
 builder.Services.AddPaymentsInfrastructure(builder.Configuration);
 // builder.Services.AddProductsInfrastructure();
+builder.Services.AddRedisCaching(builder.Configuration);    // REDIS
 
 // Register custom CORS policy
 builder.Services.AddCustomCors(builder.Configuration);
