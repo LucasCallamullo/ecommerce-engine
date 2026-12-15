@@ -39,6 +39,8 @@ export function AppRoutes() {
         {/* Admin Only */}
         <Route path="/admin" element={<ProtectedRoute allowedRoles={['Admin']}><AdminPage /></ProtectedRoute>} />
         <Route path="/admin/orders" element={<ProtectedRoute allowedRoles={['Admin']}><AdminOrdersPage /></ProtectedRoute>} />
+
+        <Route path="*" element={<HomePage/>} />
       </Route>
     </Routes>
   );

@@ -11,7 +11,7 @@ export const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 10000,
+  timeout: 70000,    // this changes is for render stuff ; def = 10 s ; 70 s
 });
 
 /**
