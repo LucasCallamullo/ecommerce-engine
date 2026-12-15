@@ -12,6 +12,7 @@ using Ecommerce.Products.Domain.Entities;
 using Ecommerce.Shared.Database;
 using Ecommerce.Shared.Exceptions;
 using Ecommerce.Shared.Responses;
+using Ecommerce.Shared.Caching;
 using Ecommerce.Shared.Common.Extensions;
 
 /// <summary>
@@ -19,23 +20,48 @@ using Ecommerce.Shared.Common.Extensions;
 /// </summary>
 public class CategoryService(
     AppDbContext context,
-    IProductQueryService productQueryService) : ICategoryService
+    IProductQueryService productQueryService,
+    ICacheService cacheService) : ICategoryService
 {
     private readonly AppDbContext _context = context;
     private readonly IProductQueryService _productQueryService = productQueryService;
 
-    //* =====================================================================
-    //*         METHODS --> Business
-    //* =====================================================================
+    // Redis Stuff
+    private readonly ICacheService _cacheService = cacheService;
+    // private const string CachePrefix = "categories:";
+    private const string CategoriesWithSubcategoriesKey = "categories:with-subcategories";
+    private static readonly TimeSpan CacheTtl = TimeSpan.FromMinutes(30);
+
+    //? =====================================================================
+    //?         METHODS --> Business
+    //? =====================================================================
 
     public async Task<IEnumerable<CategoryWithSubcategories>> GetCategoriesWithSubcategoriesAsync(
         CancellationToken ct = default)
     {
-        return await _context.Set<Category>()
+        // 1. Try reading from Redis first (deserialize into concrete List<T>)
+        var cachedCategories = await _cacheService.GetAsync<List<CategoryWithSubcategories>>(
+            CategoriesWithSubcategoriesKey,
+            ct);
+
+        if (cachedCategories is not null)
+            return cachedCategories;
+
+        // 2. Cache miss -> query SQLite
+        var categories = await _context.Set<Category>()
             .AsNoTracking()
             .Where(c => c.ParentCategoryId == null && c.IsActive && !c.IsDeleted)
             .ProjectToType<CategoryWithSubcategories>()
             .ToListAsync(ct);
+
+        // 3. Store result in Redis for subsequent requests
+        await _cacheService.SetAsync(
+            CategoriesWithSubcategoriesKey,
+            categories,
+            CacheTtl,
+            ct);
+
+        return categories;
     }
 
     public async Task<Category> GetEntityByIdAndParentAsync(int id, int? parentId, CancellationToken ct = default)
@@ -86,9 +112,9 @@ public class CategoryService(
         return pagedProducts with { ExtraData = extraData };
     }
 
-    //* =====================================================================
-    //*         METHODS --> GET Basics
-    //* =====================================================================
+    //? =====================================================================
+    //?         METHODS --> GET Basics
+    //? =====================================================================
 
     public async Task<Category> GetEntityBySlugAsync(string slug, int? parentId, CancellationToken ct = default)
     {
@@ -146,9 +172,9 @@ public class CategoryService(
             .ToListAsync(ct);
     }
 
-    //* =====================================================================
-    //*         METHODS --> POST / PUT / DELETE 
-    //* =====================================================================
+    //? =====================================================================
+    //?         METHODS --> POST / PUT / DELETE 
+    //? =====================================================================
 
     public async Task<CategoryDetailResponse> CreateAsync(
         CategoryCreateRequest request, CancellationToken ct = default)
@@ -187,6 +213,7 @@ public class CategoryService(
 
         // Step 5: Persistence & Response Mapping
         _context.Set<Category>().Add(category);
+        await _cacheService.RemoveByPrefixAsync(CategoriesWithSubcategoriesKey, ct);
         await _context.SaveChangesAsync(ct);
 
         return category.Adapt<CategoryDetailResponse>();
@@ -255,6 +282,7 @@ public class CategoryService(
         category.ImageUrl = request.ImageUrl;
         category.ParentCategoryId = newParentId;
 
+        await _cacheService.RemoveByPrefixAsync(CategoriesWithSubcategoriesKey, ct);
         await _context.SaveChangesAsync(ct);
 
         return category.Adapt<CategoryDetailResponse>();
@@ -293,6 +321,8 @@ public class CategoryService(
 
         // Soft Delete (Handled by AppDbContext SaveChangesAsync interceptor)
         _context.Set<Category>().Remove(category);
+
+        await _cacheService.RemoveByPrefixAsync(CategoriesWithSubcategoriesKey, ct);
         await _context.SaveChangesAsync(ct);
     }
 }

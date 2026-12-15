@@ -10,6 +10,8 @@ using Ecommerce.Shared.Auth.Extensions;
 using Ecommerce.Shared.API;
 using Ecommerce.Shared.Filters;
 
+using Ecommerce.Shared.DependencyInjection;
+
 using Ecommerce.Auth.Application;
 
 using Ecommerce.Users.Application;
@@ -74,6 +76,7 @@ builder.Services.AddUsersInfrastructure();
 builder.Services.AddProductsInfrastructure();
 builder.Services.AddPaymentsInfrastructure(builder.Configuration);
 // builder.Services.AddProductsInfrastructure();
+builder.Services.AddRedisCaching(builder.Configuration);    // REDIS
 
 // Register custom CORS policy
 builder.Services.AddCustomCors(builder.Configuration);
@@ -121,9 +124,12 @@ builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IEnumerable<Assembly>>(moduleAssemblies);
 
 // ! Registers AppDbContext in DI container with SQLite using connection string from appsettings.json
-builder.Services.AddDbContext<AppDbContext>(options =>
+/* builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"))
-           .UseSnakeCaseNamingConvention()); // Converts PascalCase to snake_case automatically
+           .UseSnakeCaseNamingConvention()); // Converts PascalCase to snake_case automatically */
+
+// DATABASE POSTGRE SQL
+builder.Services.AddDatabase(builder.Configuration);
 
 // Builds the underlying ASP.NET Core web host application instance
 var app = builder.Build();

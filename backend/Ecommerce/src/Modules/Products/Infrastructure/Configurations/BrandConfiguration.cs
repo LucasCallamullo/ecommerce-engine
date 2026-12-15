@@ -49,7 +49,7 @@ public class BrandConfiguration : IEntityTypeConfiguration<Brand>
         // Filtered unique index enforcing slug uniqueness exclusively for active (non-deleted) brands.
         // Allows slug recycling if a brand was previously soft-deleted.
         builder.HasIndex(b => b.Slug)
-            .HasFilter($"{isDeletedColumn} = 0")
+            .HasFilter($"{isDeletedColumn} = false")
             .IsUnique();
     }
 }

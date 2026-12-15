@@ -50,7 +50,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         // Filtered unique index enforcing slug uniqueness exclusively for non-deleted products.
         // Allows slug recycling if a product was previously soft-deleted.
         builder.HasIndex(p => p.Slug)
-            .HasFilter($"{isDeletedColumn} = 0")
+            .HasFilter($"{isDeletedColumn} = false")
             .IsUnique();
 
         // Composite Indexes: Optimizes public catalog filtering by Category/Brand combined with active status

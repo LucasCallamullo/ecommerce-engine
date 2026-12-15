@@ -25,9 +25,21 @@ COPY ["src/Modules/Products/API/Ecommerce.Products.API.csproj", "src/Modules/Pro
 
 COPY ["src/Modules/Carts/Domain/Ecommerce.Carts.Domain.csproj", "src/Modules/Carts/Domain/"]
 COPY ["src/Modules/Carts/Infrastructure/Ecommerce.Carts.Infrastructure.csproj", "src/Modules/Carts/Infrastructure/"]
-# COPY ["src/Modules/Carts/Contracts/Ecommerce.Carts.Contracts.csproj", "src/Modules/Carts/Contracts/"]
+COPY ["src/Modules/Carts/Contracts/Ecommerce.Carts.Contracts.csproj", "src/Modules/Carts/Contracts/"]
 COPY ["src/Modules/Carts/Application/Ecommerce.Carts.Application.csproj", "src/Modules/Carts/Application/"]
 COPY ["src/Modules/Carts/API/Ecommerce.Carts.API.csproj", "src/Modules/Carts/API/"]
+
+COPY ["src/Modules/Orders/Domain/Ecommerce.Orders.Domain.csproj", "src/Modules/Orders/Domain/"]
+COPY ["src/Modules/Orders/Infrastructure/Ecommerce.Orders.Infrastructure.csproj", "src/Modules/Orders/Infrastructure/"]
+COPY ["src/Modules/Orders/Contracts/Ecommerce.Orders.Contracts.csproj", "src/Modules/Orders/Contracts/"]
+COPY ["src/Modules/Orders/Application/Ecommerce.Orders.Application.csproj", "src/Modules/Orders/Application/"]
+COPY ["src/Modules/Orders/API/Ecommerce.Orders.API.csproj", "src/Modules/Orders/API/"]
+
+COPY ["src/Modules/Payments/Domain/Ecommerce.Payments.Domain.csproj", "src/Modules/Payments/Domain/"]
+COPY ["src/Modules/Payments/Infrastructure/Ecommerce.Payments.Infrastructure.csproj", "src/Modules/Payments/Infrastructure/"]
+COPY ["src/Modules/Payments/Contracts/Ecommerce.Payments.Contracts.csproj", "src/Modules/Payments/Contracts/"]
+COPY ["src/Modules/Payments/Application/Ecommerce.Payments.Application.csproj", "src/Modules/Payments/Application/"]
+COPY ["src/Modules/Payments/API/Ecommerce.Payments.API.csproj", "src/Modules/Payments/API/"]
 # Add any remaining module .csproj lines here (Users, Auth, etc.)
 
 RUN dotnet restore "src/Host/Ecommerce.Host.csproj"

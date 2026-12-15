@@ -3,30 +3,35 @@ namespace Ecommerce.Host.Database;
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.Extensions.Configuration;
 
 using Ecommerce.Shared.Database;
+using Ecommerce.Shared.DependencyInjection;
 
 /// <summary>
 /// Design-time factory for <see cref="AppDbContext"/>.
-/// Used exclusively by the EF Core Command-Line Interface (CLI) tool (e.g., 'dotnet ef migrations')
+/// Used exclusively by the EF Core CLI tool (e.g., 'dotnet ef migrations')
 /// to instantiate the database context when running migration commands outside the application runtime.
 /// </summary>
 public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
 {
-    /// <summary>
-    /// Creates a new instance of <see cref="AppDbContext"/> with explicit design-time configurations 
-    /// and module infrastructure assembly registrations.
-    /// </summary>
-    /// <param name="args">Arguments passed by the design-time tool.</param>
-    /// <returns>A fully configured instance of <see cref="AppDbContext"/> for schema design tasks.</returns>
     public AppDbContext CreateDbContext(string[] args)
     {
-        var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>();
+        // double check .env on migrations
+        DotNetEnv.Env.TraversePath().Load();
 
-        // SQLite provider configuration used strictly for generating design-time migrations.
-        optionsBuilder
-            .UseSqlite("Data Source=ecommerce_local.db")
-            .UseSnakeCaseNamingConvention();        // this is for comptaible with program.cs config
+        var configuration = new ConfigurationBuilder()
+            .SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile("appsettings.json", optional: true)
+            .AddJsonFile("appsettings.Development.json", optional: true)
+            .AddEnvironmentVariables()
+            .Build();
+
+        var connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? "Data Source=ecommerce_local.db";
+
+        var optionsBuilder = new DbContextOptionsBuilder<AppDbContext>()
+            .ConfigureDatabaseProvider(connectionString);
 
         // Explicit list of feature module infrastructure assemblies containing Fluent API configurations.
         // THESE MUST BE THE SAME ASSEMBLIES AS IN Program.cs
@@ -39,6 +44,7 @@ public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
             typeof(Orders.Infrastructure.AssemblyReference).Assembly,
             typeof(Payments.Infrastructure.AssemblyReference).Assembly,
         };
+
         return new AppDbContext(optionsBuilder.Options, moduleAssemblies);
     }
 }
