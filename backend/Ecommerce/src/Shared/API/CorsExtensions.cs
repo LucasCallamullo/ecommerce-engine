@@ -13,16 +13,24 @@ public static class CorsExtensions
     /// Registers a custom CORS policy named "DefaultCors" to allow requests from the React frontend client.
     /// </summary>
     /// <param name="services">The service collection instance.</param>
-    /// <param name="config">The application configuration properties (reserved for dynamic origin loading).</param>
+    /// <param name="config">The application configuration properties for dynamic origin loading.</param>
     /// <returns>The updated <see cref="IServiceCollection"/> for method chaining.</returns>
     public static IServiceCollection AddCustomCors(this IServiceCollection services, IConfiguration config)
     {
+        // Load additional allowed origins from configuration/environment variables (e.g., Cors__AllowedOrigins__0)
+        var configuredOrigins = config.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+
+        var allowedOrigins = configuredOrigins
+            .Concat(["http://localhost:5173", "https://ecommerce-engine-peach.vercel.app"])
+            .Select(origin => origin.TrimEnd('/'))
+            .Distinct()
+            .ToArray();
+
         services.AddCors(options =>
         {
             options.AddPolicy("DefaultCors", policy =>
             {
-                // Vite / React Client Origin
-                policy.WithOrigins("http://localhost:5173") 
+                policy.WithOrigins(allowedOrigins)
                       .AllowAnyHeader()
                       .AllowAnyMethod()
                       .AllowCredentials(); // Enables credentials (cookies, auth headers)
