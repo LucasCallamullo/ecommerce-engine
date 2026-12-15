@@ -1,4 +1,5 @@
-@Host = http://localhost:5000
+### @Host = http://localhost:5000
+@Host = https://ecommerce-engine-9y1r.onrender.com
 @AuthUrl = {{Host}}/api/v1/auth
 
 @ContentType = application/json

@@ -3,7 +3,8 @@
 ## + ======================================================= 
 ## +               DEFAULT SET UP FOR TESTS
 ## + ======================================================= 
-@API_HostAddress = http://localhost:5000
+### @API_HostAddress = http://localhost:5000
+@API_HostAddress = https://ecommerce-engine-9y1r.onrender.com
 
 @AuthUrl = {{API_HostAddress}}/api/v1/auth
 @Product_API = {{API_HostAddress}}/api/v1/products
@@ -31,7 +32,7 @@ Content-Type: {{ContentType}}
 ## + ======================================================= 
 
 ### 1. Obtener todos los productos (Lista inicial)
-GET {{Product_API}}/termo-stanley-negro-12l
+GET {{Product_API}}
 Accept: application/json
 Authorization: Bearer {{accessToken}}
 
