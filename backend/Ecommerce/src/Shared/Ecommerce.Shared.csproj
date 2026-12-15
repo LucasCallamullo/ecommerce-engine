@@ -14,6 +14,7 @@
   <ItemGroup>
     <!-- ASP.NET Core Shared Framework Reference (For IExceptionHandler, HttpContext, etc.) -->
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="EFCore.NamingConventions" Version="10.0.1" />
 
     <!-- 
       Entity Framework Core Database Provider for SQLite.
@@ -25,6 +26,7 @@
     <!-- This package is optional, nuget & .net exclude if u dont use in others modules -->
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
     <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.0.5" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.1" />
   </ItemGroup>
 
 </Project>

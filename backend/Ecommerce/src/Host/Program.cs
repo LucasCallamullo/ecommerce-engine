@@ -124,9 +124,12 @@ builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IEnumerable<Assembly>>(moduleAssemblies);
 
 // ! Registers AppDbContext in DI container with SQLite using connection string from appsettings.json
-builder.Services.AddDbContext<AppDbContext>(options =>
+/* builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"))
-           .UseSnakeCaseNamingConvention()); // Converts PascalCase to snake_case automatically
+           .UseSnakeCaseNamingConvention()); // Converts PascalCase to snake_case automatically */
+
+// DATABASE POSTGRE SQL
+builder.Services.AddDatabase(builder.Configuration);
 
 // Builds the underlying ASP.NET Core web host application instance
 var app = builder.Build();

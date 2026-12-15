@@ -42,7 +42,7 @@ public class CategoryConfiguration : IEntityTypeConfiguration<Category>
 
         // Composite Index: Allows the same slug under DIFFERENT parent categories
         builder.HasIndex(c => new { c.Slug, c.ParentCategoryId })
-            .HasFilter($"{isDeletedColumn} = 0")
+            .HasFilter($"{isDeletedColumn} = false")
             .IsUnique();
 
         // Composite Index: Highly effective for fetching active subcategories under a specific parent node
